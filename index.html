@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妇婴手术室新年抽奖活动</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8b0000 0%, #d40000 50%, #ff6b6b 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #ffed4e;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .new-year-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .lantern {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ffed4e;
+            text-shadow: 0 0 10px #ff0000;
+            animation: swing 3s infinite ease-in-out;
+        }
+        
+        .lantern:nth-child(1) {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .lantern:nth-child(2) {
+            top: 5%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+        
+        .lantern:nth-child(3) {
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 1s;
+        }
+        
+        .lantern:nth-child(4) {
+            bottom: 10%;
+            right: 7%;
+            animation-delay: 1.5s;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffed4e;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: fall 5s linear infinite;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 237, 78, 0.3);
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .panel-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffed4e;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed rgba(255, 237, 78, 0.5);
+        }
+        
+        .input-area textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ffed4e;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1.1rem;
+            resize: none;
+            margin-bottom: 20px;
+        }
+        
+        .input-area textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .preset-btn {
+            background: #ffed4e;
+            color: #8b0000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .preset-btn:hover {
+            background: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 237, 78, 0.4);
+        }
+        
+        .drawing-area {
+            margin-bottom: 30px;
+        }
+        
+        .current-drawing {
+            background: rgba(139, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #ffed4e;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .drawing-title {
+            font-size: 1.5rem;
+            color: #ffed4e;
+            margin-bottom: 15px;
+        }
+        
+        .rolling-name {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #ffed4e;
+            text-shadow: 0 0 15px rgba(255, 237, 78, 0.7);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .rolling-name.rolling {
+            animation: rolling 0.2s infinite alternate;
+        }
+        
+        @keyframes rolling {
+            0% { transform: translateY(-5px); }
+            100% { transform: translateY(5px); }
+        }
+        
+        .drawing-progress {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .drawing-progress span {
+            color: #ffed4e;
+            font-weight: bold;
+        }
+        
+        .winners-list {
+            min-height: 60px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .winner-name {
+            background: rgba(255, 237, 78, 0.9);
+            color: #8b0000;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.5s ease-out;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .prize-level {
+            margin-bottom: 30px;
+        }
+        
+        .prize-title {
+            font-size: 1.6rem;
+            color: #ffed4e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .prize-icon {
+            font-size: 1.8rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+        
+        .draw-btn {
+            background: linear-gradient(to right, #ffed4e, #ffd700);
+            color: #8b0000;
+        }
+        
+        .draw-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 237, 78, 0.4);
+        }
+        
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid #ffed4e;
+        }
+        
+        .reset-btn:hover {
+            background: rgba(255, 237, 78, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .congratulations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        .congratulations.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .congrats-content {
+            background: linear-gradient(135deg, #8b0000 0%, #d40000 100%);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border: 5px solid #ffed4e;
+            position: relative;
+            animation: bounceIn 0.8s;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .congrats-title {
+            font-size: 2.5rem;
+            color: #ffed4e;
+            margin-bottom: 20px;
+        }
+        
+        .congrats-winner {
+            font-size: 2.2rem;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffed4e;
+        }
+        
+        .congrats-message {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .close-congrats {
+            background: #ffed4e;
+            color: #8b0000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-congrats:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ffed4e;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 30px;
+            gap: 10px;
+        }
+        
+        .step {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffed4e;
+        }
+        
+        .step.active {
+            background: #ffed4e;
+            box-shadow: 0 0 10px #ffed4e;
+        }
+        
+        .step-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            color: #ffed4e;
+            font-weight: bold;
+        }
+        
+        .step-container {
+            position: relative;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 237, 78, 0.3);
+        }
+        
+        .summary-panel {
+            min-width: 350px;
+            max-width: 450px;
+        }
+        
+        .summary-list {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+            min-height: 300px;
+        }
+        
+        .summary-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 237, 78, 0.3);
+        }
+        
+        .summary-title {
+            font-size: 1.4rem;
+            color: #ffed4e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .summary-winners {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .summary-winner {
+            background: rgba(255, 237, 78, 0.2);
+            color: #ffed4e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .drawing-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .control-small-btn {
+            padding: 8px 20px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pause-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid #ffed4e;
+        }
+        
+        .pause-btn:hover {
+            background: rgba(255, 237, 78, 0.2);
+        }
+        
+        .skip-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .skip-btn:hover {
+            background: #ff5252;
+        }
+        
+        @media (max-width: 1200px) {
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .panel {
+                width: 100%;
+                max-width: 800px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .panel {
+                padding: 20px;
+            }
+            
+            .control-btn {
+                padding: 12px 20px;
+                font-size: 1.1rem;
+                min-width: 150px;
+            }
+            
+            .rolling-name {
+                font-size: 2.2rem;
+            }
+            
+            .congrats-content {
+                padding: 30px;
+            }
+            
+            .congrats-title {
+                font-size: 2rem;
+            }
+            
+            .congrats-winner {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="new-year-decoration">
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+        <div class="lantern">🏮</div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gift"></i> 妇婴手术室新年抽奖 <i class="fas fa-gift"></i></h1>
+            <div class="subtitle">喜迎新春 · 福运连连 · 感恩有你</div>
+            
+            <div class="step-indicator">
+                <div class="step-container">
+                    <div class="step active" id="step1"></div>
+                    <div class="step-label">输入名单</div>
+                </div>
+                <div class="step-container">
+                    <div class="step" id="step2"></div>
+                    <div class="step-label">三等奖(10名)</div>
+                </div>
+                <div class="step-container">
+                    <div class="step" id="step3"></div>
+                    <div class="step-label">二等奖(3名)</div>
+                </div>
+                <div class="step-container">
+                    <div class="step" id="step4"></div>
+                    <div class="step-label">一等奖(2名)</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="panel">
+                <h2 class="panel-title"><i class="fas fa-users"></i> 抽奖名单输入</h2>
+                <div class="input-area">
+                    <textarea id="nameList" placeholder="请在此输入抽奖名单，每行一个名字&#10;或点击下方按钮使用预设名单">廖想
+黄月小
+李楠
+吴雄安
+林雅
+李逍遥
+李丽
+莉莉
+威威
+吴文
+芬芬
+大大
+短短
+飞飞
+刚刚
+反对</textarea>
+                    <button class="preset-btn" id="usePreset">使用预设名单</button>
+                    <p>当前名单人数: <span id="nameCount">16</span> 人</p>
+                </div>
+                
+                <div class="drawing-area">
+                    <div class="current-drawing">
+                        <div class="drawing-title" id="drawingTitle">等待抽奖开始...</div>
+                        <div class="rolling-name" id="rollingName">---</div>
+                        <div class="drawing-progress" id="drawingProgress">准备开始抽取</div>
+                    </div>
+                    
+                    <div class="drawing-controls">
+                        <button class="control-small-btn pause-btn" id="pauseBtn" disabled>暂停滚动</button>
+                        <button class="control-small-btn skip-btn" id="skipBtn" disabled>跳过动画</button>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn draw-btn" id="drawThird">开始抽取三等奖</button>
+                    <button class="control-btn draw-btn" id="drawSecond" disabled>开始抽取二等奖</button>
+                    <button class="control-btn draw-btn" id="drawFirst" disabled>开始抽取一等奖</button>
+                    <button class="control-btn reset-btn" id="resetBtn">重新开始</button>
+                </div>
+            </div>
+            
+            <div class="panel summary-panel">
+                <h2 class="panel-title"><i class="fas fa-trophy"></i> 获奖名单汇总</h2>
+                <div class="summary-list">
+                    <div class="summary-item">
+                        <div class="summary-title"><i class="fas fa-medal" style="color: #cd7f32;"></i> 三等奖 (10名)</div>
+                        <div class="summary-winners" id="summaryThird"></div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title"><i class="fas fa-medal" style="color: #c0c0c0;"></i> 二等奖 (3名)</div>
+                        <div class="summary-winners" id="summarySecond"></div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title"><i class="fas fa-medal" style="color: #ffd700;"></i> 一等奖 (2名)</div>
+                        <div class="summary-winners" id="summaryFirst"></div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <div class="summary-title"><i class="fas fa-users"></i> 剩余名单</div>
+                        <div class="summary-winners" id="summaryRemaining"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 抽奖说明</h3>
+            <p>1. 首先在左侧输入所有参与抽奖的名单（每行一个名字）</p>
+            <p>2. 点击"开始抽取三等奖"按钮，系统将逐个抽取10名三等奖获得者，每次抽取有名字滚动效果</p>
+            <p>3. 点击"开始抽取二等奖"按钮，系统将从剩余名单中逐个抽取3名二等奖获得者</p>
+            <p>4. 点击"开始抽取一等奖"按钮，系统将从剩余名单中逐个抽取2名一等奖获得者</p>
+            <p>5. 可以使用"暂停滚动"暂停名字滚动效果，"跳过动画"直接显示抽奖结果</p>
+            <p>6. 一等奖获得者将显示特别的新年贺词</p>
+            <p>7. 右侧实时显示已获奖名单和剩余名单</p>
+        </div>
+        
+        <footer>
+            <p>妇婴手术室新年年会抽奖程序 | 设计制作：妇婴手术室信息组 | 祝大家新年快乐，万事如意！</p>
+        </footer>
+    </div>
+    
+    <div class="congratulations" id="congratulations">
+        <div class="congrats-content">
+            <h2 class="congrats-title">🎉 一等奖获奖贺词 🎉</h2>
+            <div class="congrats-winner" id="congratsWinner"></div>
+            <div class="congrats-message" id="congratsMessage"></div>
+            <button class="close-congrats" id="closeCongrats">关闭</button>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 创建新年彩纸效果
+            createConfetti();
+            
+            // 获取DOM元素
+            const nameListTextarea = document.getElementById('nameList');
+            const nameCountSpan = document.getElementById('nameCount');
+            const usePresetBtn = document.getElementById('usePreset');
+            const drawThirdBtn = document.getElementById('drawThird');
+            const drawSecondBtn = document.getElementById('drawSecond');
+            const drawFirstBtn = document.getElementById('drawFirst');
+            const resetBtn = document.getElementById('resetBtn');
+            const rollingName = document.getElementById('rollingName');
+            const drawingTitle = document.getElementById('drawingTitle');
+            const drawingProgress = document.getElementById('drawingProgress');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const skipBtn = document.getElementById('skipBtn');
+            
+            const summaryThird = document.getElementById('summaryThird');
+            const summarySecond = document.getElementById('summarySecond');
+            const summaryFirst = document.getElementById('summaryFirst');
+            const summaryRemaining = document.getElementById('summaryRemaining');
+            
+            const congratulations = document.getElementById('congratulations');
+            const congratsWinner = document.getElementById('congratsWinner');
+            const congratsMessage = document.getElementById('congratsMessage');
+            const closeCongratsBtn = document.getElementById('closeCongrats');
+            
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const step4 = document.getElementById('step4');
+            
+            // 初始化数据
+            let allNames = [];
+            let remainingNames = [];
+            let thirdPrizeNames = [];
+            let secondPrizeNames = [];
+            let firstPrizeNames = [];
+            
+            // 抽奖状态
+            let isDrawing = false;
+            let isPaused = false;
+            let currentPrize = ''; // 'third', 'second', 'first'
+            let drawingInterval;
+            let rollingInterval;
+            let currentWinner = '';
+            let drawnCount = 0;
+            let totalToDraw = 0;
+            
+            // 一等奖贺词库
+            const newYearGreetings = [
+                "新年伊始，万象更新。愿您在新的一年里，事业如日中天，家庭幸福美满，身体健康如意！",
+                "瑞雪兆丰年，春风传喜讯。祝您新年快乐，阖家欢乐，万事如意，福星高照！",
+                "岁月如歌，新年如画。愿您在新的一年里，笑口常开，好运连连，梦想成真！",
+                "辞旧迎新，福满人间。祝您新年新气象，步步高升，财源广进，幸福安康！",
+                "春风送暖，福气临门。愿您在新的一年里，工作顺利，生活美满，心想事成！"
+            ];
+            
+            // 更新名单计数
+            function updateNameCount() {
+                const names = nameListTextarea.value.trim().split('\n')
+                    .map(name => name.trim())
+                    .filter(name => name !== '');
+                nameCountSpan.textContent = names.length;
+                allNames = [...names];
+                remainingNames = [...names];
+                updateSummary();
+            }
+            
+            // 使用预设名单
+            usePresetBtn.addEventListener('click', function() {
+                nameListTextarea.value = `廖想
+黄月小
+李楠
+吴雄安
+林雅
+李逍遥
+李丽
+莉莉
+威威
+吴文
+芬芬
+大大
+短短
+飞飞
+刚刚
+反对`;
+                updateNameCount();
+            });
+            
+            // 监听名单输入变化
+            nameListTextarea.addEventListener('input', updateNameCount);
+            
+            // 初始化名单计数
+            updateNameCount();
+            
+            // 更新汇总显示
+            function updateSummary() {
+                // 更新三等奖汇总
+                summaryThird.innerHTML = '';
+                thirdPrizeNames.forEach(name => {
+                    const winnerElement = document.createElement('div');
+                    winnerElement.className = 'summary-winner';
+                    winnerElement.textContent = name;
+                    summaryThird.appendChild(winnerElement);
+                });
+                
+                // 更新二等奖汇总
+                summarySecond.innerHTML = '';
+                secondPrizeNames.forEach(name => {
+                    const winnerElement = document.createElement('div');
+                    winnerElement.className = 'summary-winner';
+                    winnerElement.textContent = name;
+                    summarySecond.appendChild(winnerElement);
+                });
+                
+                // 更新一等奖汇总
+                summaryFirst.innerHTML = '';
+                firstPrizeNames.forEach(name => {
+                    const winnerElement = document.createElement('div');
+                    winnerElement.className = 'summary-winner';
+                    winnerElement.textContent = name;
+                    summaryFirst.appendChild(winnerElement);
+                });
+                
+                // 更新剩余名单
+                summaryRemaining.innerHTML = '';
+                remainingNames.forEach(name => {
+                    const remainingElement = document.createElement('div');
+                    remainingElement.className = 'summary-winner';
+                    remainingElement.textContent = name;
+                    remainingElement.style.background = 'rgba(255, 255, 255, 0.1)';
+                    summaryRemaining.appendChild(remainingElement);
+                });
+            }
+            
+            // 开始抽奖
+            function startDrawing(prizeType) {
+                if (isDrawing) return;
+                
+                isDrawing = true;
+                currentPrize = prizeType;
+                drawnCount = 0;
+                
+                // 设置抽奖参数
+                let prizeName, prizeCount, prizeColor;
+                switch(prizeType) {
+                    case 'third':
+                        prizeName = '三等奖';
+                        prizeCount = 10;
+                        prizeColor = '#cd7f32';
+                        drawThirdBtn.disabled = true;
+                        drawThirdBtn.textContent = '抽取中...';
+                        step2.classList.add('active');
+                        break;
+                    case 'second':
+                        prizeName = '二等奖';
+                        prizeCount = 3;
+                        prizeColor = '#c0c0c0';
+                        drawSecondBtn.disabled = true;
+                        drawSecondBtn.textContent = '抽取中...';
+                        step3.classList.add('active');
+                        break;
+                    case 'first':
+                        prizeName = '一等奖';
+                        prizeCount = 2;
+                        prizeColor = '#ffd700';
+                        drawFirstBtn.disabled = true;
+                        drawFirstBtn.textContent = '抽取中...';
+                        step4.classList.add('active');
+                        break;
+                }
+                
+                totalToDraw = prizeCount;
+                drawingTitle.innerHTML = `<i class="fas fa-medal" style="color: ${prizeColor};"></i> 正在抽取${prizeName}`;
+                drawingProgress.innerHTML = `进度: <span>0/${prizeCount}</span>`;
+                
+                // 启用暂停和跳过按钮
+                pauseBtn.disabled = false;
+                skipBtn.disabled = false;
+                
+                // 开始第一个名字的滚动
+                startRolling();
+                
+                // 设置抽奖间隔
+                drawingInterval = setInterval(() => {
+                    if (drawnCount >= prizeCount) {
+                        finishDrawing();
+                        return;
+                    }
+                    
+                    // 抽取一个名字
+                    drawOneWinner();
+                }, 3000); // 每3秒抽取一个
+            }
+            
+            // 开始名字滚动效果
+            function startRolling() {
+                isPaused = false;
+                pauseBtn.textContent = '暂停滚动';
+                rollingName.classList.add('rolling');
+                
+                // 清除之前的滚动效果
+                if (rollingInterval) clearInterval(rollingInterval);
+                
+                // 开始滚动显示随机名字
+                rollingInterval = setInterval(() => {
+                    if (isPaused) return;
+                    
+                    if (remainingNames.length > 0) {
+                        // 随机显示一个剩余名单中的名字
+                        const randomIndex = Math.floor(Math.random() * remainingNames.length);
+                        rollingName.textContent = remainingNames[randomIndex];
+                    }
+                }, 100); // 每0.1秒换一个名字
+            }
+            
+            // 暂停/继续滚动
+            pauseBtn.addEventListener('click', function() {
+                if (!isDrawing) return;
+                
+                isPaused = !isPaused;
+                pauseBtn.textContent = isPaused ? '继续滚动' : '暂停滚动';
+                
+                if (isPaused) {
+                    rollingName.classList.remove('rolling');
+                } else {
+                    rollingName.classList.add('rolling');
+                }
+            });
+            
+            // 跳过动画
+            skipBtn.addEventListener('click', function() {
+                if (!isDrawing) return;
+                
+                // 立即停止滚动并显示当前抽取的名字
+                clearInterval(rollingInterval);
+                rollingName.classList.remove('rolling');
+                rollingName.textContent = currentWinner;
+                
+                // 如果还没有抽取完，立即进行下一次抽取
+                if (drawnCount < totalToDraw) {
+                    setTimeout(() => {
+                        drawOneWinner();
+                    }, 500);
+                }
+            });
+            
+            // 抽取一个获奖者
+            function drawOneWinner() {
+                if (remainingNames.length === 0) {
+                    alert('没有更多参与者了！');
+                    finishDrawing();
+                    return;
+                }
+                
+                // 停止滚动效果
+                clearInterval(rollingInterval);
+                rollingName.classList.remove('rolling');
+                
+                // 随机选择一个获奖者
+                const randomIndex = Math.floor(Math.random() * remainingNames.length);
+                currentWinner = remainingNames[randomIndex];
+                remainingNames.splice(randomIndex, 1);
+                
+                // 显示获奖者
+                rollingName.textContent = currentWinner;
+                
+                // 添加到相应的获奖名单
+                switch(currentPrize) {
+                    case 'third':
+                        thirdPrizeNames.push(currentWinner);
+                        break;
+                    case 'second':
+                        secondPrizeNames.push(currentWinner);
+                        break;
+                    case 'first':
+                        firstPrizeNames.push(currentWinner);
+                        break;
+                }
+                
+                // 更新进度
+                drawnCount++;
+                drawingProgress.innerHTML = `进度: <span>${drawnCount}/${totalToDraw}</span>`;
+                
+                // 添加彩纸效果
+                addConfettiEffect();
+                
+                // 更新汇总显示
+                updateSummary();
+                
+                // 如果还没有抽取完，重新开始滚动效果
+                if (drawnCount < totalToDraw) {
+                    setTimeout(() => {
+                        startRolling();
+                    }, 1500); // 1.5秒后开始下一次滚动
+                }
+            }
+            
+            // 完成当前奖项的抽取
+            function finishDrawing() {
+                clearInterval(drawingInterval);
+                clearInterval(rollingInterval);
+                
+                isDrawing = false;
+                isPaused = false;
+                pauseBtn.disabled = true;
+                skipBtn.disabled = true;
+                pauseBtn.textContent = '暂停滚动';
+                
+                drawingTitle.textContent = `${getPrizeName(currentPrize)}抽取完成！`;
+                rollingName.classList.remove('rolling');
+                
+                // 根据当前奖项启用下一个按钮
+                switch(currentPrize) {
+                    case 'third':
+                        drawThirdBtn.textContent = '三等奖已抽取';
+                        drawSecondBtn.disabled = false;
+                        break;
+                    case 'second':
+                        drawSecondBtn.textContent = '二等奖已抽取';
+                        drawFirstBtn.disabled = false;
+                        break;
+                    case 'first':
+                        drawFirstBtn.textContent = '一等奖已抽取';
+                        // 显示一等奖贺词
+                        showCongratulations();
+                        break;
+                }
+                
+                // 重置当前奖项
+                currentPrize = '';
+            }
+            
+            // 获取奖项名称
+            function getPrizeName(prizeType) {
+                switch(prizeType) {
+                    case 'third': return '三等奖';
+                    case 'second': return '二等奖';
+                    case 'first': return '一等奖';
+                    default: return '';
+                }
+            }
+            
+            // 抽取三等奖
+            drawThirdBtn.addEventListener('click', function() {
+                if (remainingNames.length < 10) {
+                    alert(`剩余人数不足10人，无法抽取三等奖！`);
+                    return;
+                }
+                startDrawing('third');
+            });
+            
+            // 抽取二等奖
+            drawSecondBtn.addEventListener('click', function() {
+                if (remainingNames.length < 3) {
+                    alert(`剩余人数不足3人，无法抽取二等奖！`);
+                    return;
+                }
+                startDrawing('second');
+            });
+            
+            // 抽取一等奖
+            drawFirstBtn.addEventListener('click', function() {
+                if (remainingNames.length < 2) {
+                    alert(`剩余人数不足2人，无法抽取一等奖！`);
+                    return;
+                }
+                startDrawing('first');
+            });
+            
+            // 显示一等奖贺词
+            function showCongratulations() {
+                // 随机选择一个贺词
+                const randomGreetingIndex = Math.floor(Math.random() * newYearGreetings.length);
+                
+                // 显示第一个一等奖获得者
+                congratsWinner.textContent = `恭喜 ${firstPrizeNames[0]} 获得一等奖！`;
+                congratsMessage.textContent = newYearGreetings[randomGreetingIndex];
+                
+                congratulations.classList.add('active');
+                
+                // 添加大量彩纸效果
+                for (let i = 0; i < 100; i++) {
+                    createConfetti();
+                }
+                
+                // 3秒后显示第二个一等奖获得者
+                setTimeout(() => {
+                    // 选择另一个不同的贺词
+                    let secondGreetingIndex;
+                    do {
+                        secondGreetingIndex = Math.floor(Math.random() * newYearGreetings.length);
+                    } while (secondGreetingIndex === randomGreetingIndex && newYearGreetings.length > 1);
+                    
+                    congratsWinner.textContent = `恭喜 ${firstPrizeNames[1]} 获得一等奖！`;
+                    congratsMessage.textContent = newYearGreetings[secondGreetingIndex];
+                }, 5000);
+            }
+            
+            // 关闭贺词弹窗
+            closeCongratsBtn.addEventListener('click', function() {
+                congratulations.classList.remove('active');
+            });
+            
+            // 重新开始
+            resetBtn.addEventListener('click', function() {
+                // 停止所有抽奖过程
+                clearInterval(drawingInterval);
+                clearInterval(rollingInterval);
+                
+                // 重置数据
+                remainingNames = [...allNames];
+                thirdPrizeNames = [];
+                secondPrizeNames = [];
+                firstPrizeNames = [];
+                
+                // 重置UI
+                rollingName.textContent = '---';
+                rollingName.classList.remove('rolling');
+                drawingTitle.textContent = '等待抽奖开始...';
+                drawingProgress.textContent = '准备开始抽取';
+                
+                drawThirdBtn.disabled = false;
+                drawThirdBtn.textContent = '开始抽取三等奖';
+                drawSecondBtn.disabled = true;
+                drawSecondBtn.textContent = '开始抽取二等奖';
+                drawFirstBtn.disabled = true;
+                drawFirstBtn.textContent = '开始抽取一等奖';
+                
+                pauseBtn.disabled = true;
+                skipBtn.disabled = true;
+                
+                // 重置步骤指示器
+                step1.classList.add('active');
+                step2.classList.remove('active');
+                step3.classList.remove('active');
+                step4.classList.remove('active');
+                
+                congratulations.classList.remove('active');
+                
+                // 重置状态
+                isDrawing = false;
+                isPaused = false;
+                currentPrize = '';
+                
+                // 更新汇总显示
+                updateSummary();
+            });
+            
+            // 创建彩纸效果
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                // 随机位置
+                confetti.style.left = Math.random() * 100 + 'vw';
+                
+                // 随机颜色
+                const colors = ['#ffed4e', '#ff6b6b', '#4ecdc4', '#ff8a80', '#69f0ae'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机大小
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                
+                // 随机动画延迟
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                
+                // 随机动画时长
+                confetti.style.animationDuration = Math.random() * 3 + 3 + 's';
+                
+                document.querySelector('.new-year-decoration').appendChild(confetti);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    confetti.remove();
+                }, 8000);
+            }
+            
+            // 批量创建彩纸
+            function addConfettiEffect() {
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        createConfetti();
+                    }, i * 30);
+                }
+            }
+            
+            // 初始创建一些彩纸
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
